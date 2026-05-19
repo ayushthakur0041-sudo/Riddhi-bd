@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punnu Birthday Letters 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ad5,#ffc7e8,#ffe3f4);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+text-align:center;
+padding:30px 15px;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:10px;
+text-shadow:0 0 20px rgba(255,255,255,.7);
+animation:glow 2s infinite alternate;
+}
+
+.subtitle{
+font-size:1.1rem;
+margin-bottom:40px;
+opacity:.9;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.03);}
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:25px;
+max-width:1200px;
+margin:auto;
+padding-bottom:50px;
+}
+
+.letter{
+height:180px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(14px);
+border-radius:30px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:.4s;
+border:2px solid rgba(255,255,255,.2);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+position:relative;
+overflow:hidden;
+animation:float 3s ease-in-out infinite;
+}
+
+.letter:nth-child(even){
+animation-delay:1s;
+}
+
+.letter:hover{
+transform:translateY(-10px) scale(1.05);
+background:rgba(255,255,255,.25);
+}
+
+.letter::before{
+content:"";
+position:absolute;
+width:180%;
+height:180%;
+background:rgba(255,255,255,.15);
+transform:rotate(45deg);
+top:-120%;
+left:-120%;
+transition:.6s;
+}
+
+.letter:hover::before{
+top:20%;
+left:20%;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0px);}
+}
+
+.icon{
+font-size:4rem;
+margin-bottom:10px;
+}
+
+.num{
+font-size:1.2rem;
+font-weight:bold;
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:92%;
+max-width:700px;
+max-height:85vh;
+overflow-y:auto;
+padding:35px;
+border-radius:35px;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(18px);
+border:2px solid rgba(255,255,255,.3);
+z-index:1000;
+transition:.4s;
+box-shadow:0 0 40px rgba(255,255,255,.4);
+}
+
+.popup.show{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+font-size:2rem;
+margin-bottom:20px;
+}
+
+.popup p{
+white-space:pre-line;
+line-height:2;
+font-size:1rem;
+text-align:left;
+}
+
+.closeBtn{
+margin-top:25px;
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4db8;
+font-weight:bold;
+font-size:1rem;
+cursor:pointer;
+transition:.3s;
+}
+
+.closeBtn:hover{
+transform:scale(1.05);
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.45);
+backdrop-filter:blur(5px);
+opacity:0;
+pointer-events:none;
+transition:.3s;
+z-index:999;
+}
+
+.overlay.show{
+opacity:1;
+pointer-events:all;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:rise 6s linear infinite;
+opacity:.7;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<h1>Happy Birthday Punnu 💖</h1>
+<p class="subtitle">10 Special Letters For The Most Precious Soul ✨</p>
+
+<div class="container" id="container"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+<h2 id="title"></h2>
+<p id="message"></p>
+<button class="closeBtn" onclick="closePopup()">Close 💌</button>
+</div>
+
+<script>
+
+const letters = [
+
+`My Princess 
+So Sweet 
+So stubborn,
+So cute 
+So lazy
+So Ambitious 
+So short tempered 
+So Delicate
+So strict
+So blessed 
+So complaining 
+So clever
+So charming
+So complicated 
+My So So So Sweet 
+Sweet Loving 
+My tender coconut
+My dream My angel
+Love you.
+Happy birthday and wish you many many happy returns of the day. Lord Krishna bless you!💐💐💐🎂🎂🍬💐
+—pappa`,
+
+`happy birthday punnu (bayo) tula vadhdivsacha khup shubhecha…khup mothi ho shik ani saglyancha naav motha kar …tuze mama cha naav motha kar bolla pahije majhi bhachi doctor a ..mala tuza abhiman aahe khup asach thev to kayam…maza ashirvard nechmich aahe 
+—aai`,
+
+`happpiii happpiiii birthdayyyy diididididii …I luv u sooo sooo much that words would be literally mungi in front of it …heheheh …idk where to start but i do know that u will be there and i will be there till the end of the line no matter what …..ik most of the time (actually all the time ) ur mad at me but i do know its me who makes u smile again huh lol…jk apart but just remember I’ll support u in all things no matter right or wrong ..u need a ear im always there ..ik being choti i can’t do much than u but at least I’ll stand by u forever nd ever at least i can make bojh halka or whateva….my love 4 u is never bounded nd ilysm..nd u should be glad to have a sister like me okay luv yaaa 😘😘
+- choti`,
+
+`happy birthday punnuuuuu dhuunnuuu Congratulations on finally passing year 21 🕺🥳on paper that is, cuz u have an iq of a 10 yr old that makes out combined iq of 23 yrs🤪
+I hope you get all the things u couldn’t wish cuz of any damn reason🍍🙂‍↕️. Moreover I wish you a prosperous life and happiness in your future. im sorry im mean to you but who else could i be mean with other than u? 😚ill always be there with you no matter what for being you. once again happy birthday 🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼🫶🏼
+—-chu`,
+
+`Happiest Birthday Punnu Didiii🫶🏻 hope this year brings you joy, success and happiness... You deserve love from everyone and Ilysm because I can do every weird things with you and choti didi without thinking and we are the best trio of the family...and you both are the persons whom i called my family...💫✨️You are gorgeous and pretty🫠 Tbh I love dancing with you and doing cringe things with you 🥰 Without you guys is like vada without batata, dance without music, maggie without masala...🤧Hope our bond never breaks and you make me feel existing everytime😭 And you proved that our age is getting serious but our harkate never😜 Happiest Birthday Punnu Didiii ilysmmm💌🫶🏻💗😘✨️✨️✨️ From chakuli😉`,
+
+`Happy birthday sweetheart!🎂🎁 I wish that u get everything 🤗in this world 🌎 
+I pray 🙏🏻 that u get god happy 😍birthday my ❤️ blessed and keep shining✨keep smiling ☺️always.love u forever ❤️💯😘
+—chimu maushi`,
+
+`Happy Birthday to my absolute favourite person, Poorna 🤍
+
+From laughing at the funniest reels for hours, random gossip sessions, chaotic college moments, deep talks and all our memories together….every moment becomes better because of you. You make life happier, funnier, warmer, and so much more beautiful just by being in it. 
+
+I’m so grateful that college gave me a best friend like you. College genuinely would’ve been so difficult without you. 
+
+You deserve all the love, success, happiness, peace, cute surprises, and everything your heart wishes for.
+
+🫶✨Love you endlessly 💕
+Happy 21st bbg!😘
+
+~ shreyy`,
+
+`HAPPIEST BIRTHDAY PUNNU
+today you’re turning 21 which is a serious age for person like you
+i hope you keep your support stick with you from that back pain
+jokes aside 
+wishing you the best on your special day punnu 
+you bring alot of joy everywhere you go and make everyone happy 
+never stop smiling and spreading love cause you’re best at that
+may you achieve all of your goals which your currently working on and you deserve the kind of love you give to everyone around you pure, genuine, comforting, and endless. i hope today reminds you of how deeply loved you are, not just by me, but by everyone lucky enough to know you.
+—-soh`,
+
+`Happy Birthday Pornashree! 🎉
+It’s honestly crazy to think we’ve been friends since first year of college. From day one, annoying you has somehow become one of my favourite hobbies, and no matter how much you pretend to hate it, you’ve always tolerated me anyway 😂. Through all the chaos, classes, stress, fun moments and random memories, you’ve always been there like a sister to me. I genuinely appreciate your care, support and the comfort of knowing I can always count on you. I hope this year brings you happiness, success, peace, and everything you truly deserve. Stay the same amazing, strong, caring and irritatingly patient person you are. Have the best birthday ever! 🎂❤️
+—-viren`,
+
+`From the first day of college to third year you’ve been one of the most constant people in my life. College would’ve been so different without you in it. I hope you know how loved and appreciated you are. I’ve had some of the best memories w you. Looking forward to many more of those. Cheers
+Happy birthday punnu P Patil, have a great year.
+-Vedika`
+
+];
+
+const container = document.getElementById("container");
+const popup = document.getElementById("popup");
+const overlay = document.getElementById("overlay");
+
+letters.forEach((msg,index)=>{
+
+const card = document.createElement("div");
+card.className = "letter";
+
+card.innerHTML = `
+<div class="icon">💌</div>
+<div class="num">Letter ${index+1}</div>
+`;
+
+card.onclick = ()=>{
+
+document.getElementById("title").innerText = `Letter ${index+1} 💖`;
+
+document.getElementById("message").innerText = msg;
+
+popup.classList.add("show");
+overlay.classList.add("show");
+
+};
+
+container.appendChild(card);
+
+});
+
+function closePopup(){
+popup.classList.remove("show");
+overlay.classList.remove("show");
+}
+
+function createHeart(){
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = ["💖","💕","🌸","✨","🎀"][Math.floor(Math.random()*5)];
+
+heart.style.left = Math.random()*100 + "vw";
+
+heart.style.fontSize = (Math.random()*25+15) + "px";
+
+heart.style.animationDuration = (Math.random()*3+4) + "s";
+
+document.querySelector(".hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
